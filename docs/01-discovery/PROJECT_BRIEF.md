@@ -1,155 +1,129 @@
-# NexusLab — Project Brief & Discovery Decisions (Phase 1)
+# NexusLab — Project Brief (MVP Discovery & Scope Baseline)
 
-**Document Status:** Baseline Requirements Brief  
-**Phase:** 01 — Discovery  
-**Scope:** Single-Lab Instance (Phase 1)  
-
----
-
-## 1. Executive Summary & Vision
-
-**NexusLab** is a unified **Research Institution Website** and **Internal Lab Portal** designed for a single research laboratory in Phase 1. It bridges two operational surfaces under shared governance:
-
-1. **Public Website:** Showcases the lab’s research thrusts and active projects, peer-reviewed publications (with BibTeX, DOI, and compliant PDF/preprint access), active and alumni member directory, and open/controlled datasets.
-2. **Internal Lab Portal:** Centralizes invite-only member onboarding, safety-gated equipment scheduling, an internal publication pipeline, scoped grant allowance tracking, and dataset release governance across three primary roles.
+**Document Status:** Approved MVP Baseline  
+**Phase:** 01 — Discovery & Systems Architecture  
+**Scope:** Single-Lab Instance (MVP)  
 
 ---
 
-## 2. User Roles & Account States
+## 1. Problem Statement
 
-| Role / State | Portal Access | Primary Responsibilities & Scope |
+University research laboratories frequently operate across fragmented, ad-hoc tools—static websites that fall out of date, shared spreadsheets for equipment scheduling, scattered drives for manuscripts and datasets, and informal email threads for onboarding and approvals. This fragmentation creates three recurring operational risks:
+
+1. **Public Showcase Lag:** Approved publications, active projects, alumni transitions, and open datasets are not cleanly promoted from internal lab work to the public web presence.
+2. **Governance & Safety Gaps:** High-value or hazardous instruments lack enforceable certification gates, fair cancellation/no-show controls, and auditable override or maintenance lockout workflows.
+3. **Data Exposure Risk:** Sensitive grant financials, student/staff PII, safety certifications, and pre-publication manuscripts or controlled datasets often lack strict role-based boundaries.
+
+**NexusLab** addresses these gaps by unifying a **Public Research Showcase** and an **Internal Operations Portal** under clean, enforceable role governance without over-engineering v1.
+
+---
+
+## 2. Target User Personas
+
+| Persona / Status | Model Representation | Core Responsibilities & Goals |
 | :--- | :--- | :--- |
-| **Public Visitor** | None (Public site only) | Browses research thrusts/projects, published papers, active & alumni directory, and public/embargoed dataset catalogs; submits dataset access requests. |
-| **Principal Investigator (PI)** | Full Administrative | Full operational, financial, publishing, onboarding, booking override, and maintenance governance across the lab. |
-| **Senior Researcher / PhD Fellow** | Scoped Operational | Manages assigned research/publications, sponsors Undergraduate Assistants/Visiting Scholars, self-books certified Tier 1 & Tier 2 equipment, approves Tier 2 Undergrad bookings, and views scoped non-salary allowances on assigned grants. *(May also hold an optional **Lab Manager** designation for equipment maintenance lockouts.)* |
-| **Undergraduate Assistant** | Restricted Operational | Self-books Tier 1 equipment (with valid general safety certification), requests Tier 2 equipment (subject to Senior Researcher/PI approval unless restricted), views lab-wide publication metadata pipeline, and accesses internal/assigned working resources. Zero financial visibility. |
-| **Alumni** *(Offboarded State)* | Revoked | Internal login and booking privileges revoked immediately upon departure/graduation. Public profile transitions to the Alumni directory section with preserved project, dataset, and publication attributions. |
-
-*(Note: **Visiting Scholars** can be nominated/sponsored by Senior Researchers into the Pending PI Sign-Off queue; exact role permissions are assigned upon PI provisioning.)*
-
----
-
-## 3. Public Website Requirements
-
-### 3.1 Research Thrusts & Projects
-- Organize lab work by high-level research thrusts and individual projects.
-- Link projects to associated lab members (active and alumni), publications, and datasets.
-
-### 3.2 Publications Showcase
-- Displays only records promoted to **Published** via PI sign-off.
-- Each public entry provides full citation metadata, abstract, **BibTeX** export/copy, and external **DOI** link.
-- **Copyright & Embargo Compliance:**
-  - If a paper is under publisher embargo, full metadata, abstract, BibTeX, and the DOI link remain public while the full-text PDF is gated until the **embargo release date**.
-  - Where publisher policy permits, an approved open-access preprint or accepted manuscript link may be displayed in place of the publisher PDF during the embargo period.
-
-### 3.3 Member Directory (Active & Alumni)
-- Split into **Active Members** and **Alumni** sections.
-- **Publicly Displayed Fields:** Name, photo, lab role/title, institutional email *(governed by an optional visibility toggle)*, research bio, external links (personal website, ORCID, GitHub), and associated projects/publications/datasets.
-- Offboarded members automatically transition to the Alumni section while retaining full historical credit.
-
-### 3.4 Open & Controlled Datasets Catalog
-- **Public Open Datasets:** Downloadable directly with mandatory standard license metadata (e.g., `CC-BY 4.0`, `MIT`, `CC0`) selected prior to publication.
-- **Embargoed / Controlled Datasets:** Publicly visible at the metadata level only (e.g., awaiting IP review, publication, or IRB/ethics clearance) with a **"Request Access"** contact form instead of direct file downloads.
-- **Metrics:** Public dataset downloads record lightweight anonymous download counts, plus optional non-blocking attribution/intent logging for grant reporting.
+| **Principal Investigator (PI)** | Primary Role | Lab director holding sole authority over member onboarding/offboarding, role assignments, public release approvals, grant budgets, policy configuration, and locked/restricted booking overrides. |
+| **Research Fellow / Senior Researcher** | Primary Role | Leads research workstreams, manages manuscripts and datasets, self-books certified Tier 1–3 instruments, and monitors scoped budgets or consumables allowances assigned to their workstreams. |
+| **Lab Manager** | Capability Flag *(typically on a senior Fellow or coordinator)* | Manages operational readiness: places/clears equipment `Maintenance` locks, maintains safety/training certification records, and resolves routine booking conflicts without overriding PI-only approvals or financials. |
+| **Undergraduate Assistant** | Primary Role | Contributes to active lab projects, books routine Tier 1 equipment (and higher tiers where certified/approved), and views approved internal metadata—with zero financial access and restricted peer PII visibility. |
+| **Visiting Scholar** | Time-Bounded Fellow or Undergrad Account | Temporary external collaborator provisioned under an existing Fellow or Undergraduate Assistant role with an **explicit account expiration date**. |
+| **Alumni** | Read-Only / Archived Status | Departed or graduated members whose active operational and booking access is archived/revoked while preserving historical attributions across public projects, publications, and datasets. |
+| **Public Visitor** | Unauthenticated | Prospective students, collaborators, sponsors, and external researchers browsing research thrusts, published papers, member profiles, and open/controlled dataset catalogs. |
 
 ---
 
-## 4. Internal Lab Portal Requirements
+## 3. Core Value Proposition
 
-### 4.1 Role Permissions Matrix
+- **Unified Public & Internal Lifecycle:** Connects internal manuscript, dataset, and member records directly to the public showcase through explicit PI sign-off gates, eliminating manual double-entry.
+- **Pragmatic Least-Privilege Governance:** Enforces clear boundaries across three primary roles, an operational Lab Manager flag, time-bounded Visiting Scholar accounts, and Alumni archiving.
+- **Safety-Gated Hardware Accountability:** Ties Tier 1–3 equipment bookings to non-expired certifications, advance cancellation rules, no-scanner web/mobile check-ins, no-show tracking, and instant maintenance lockouts.
+- **Privacy & Compliance by Design:** Isolates grant financials, PII, safety records, embargoed PDFs, and controlled datasets behind strict visibility rules and immutable audit logs.
 
-| Capability | Principal Investigator (PI) | Senior Researcher / PhD Fellow | Undergraduate Assistant |
-| :--- | :--- | :--- | :--- |
-| **Member Onboarding** | Directly invite & provision any role; approve/reject pending sponsorships | Sponsor/nominate Undergraduate Assistants or Visiting Scholars (to Pending PI Sign-Off queue) | None |
-| **Member Offboarding** | Transition members to Alumni (immediate revocation) | None | None |
-| **Tier 1 Equipment Booking** | Self-book *(with general safety cert)* | Self-book *(with general safety cert)* | Self-book *(with general safety cert)* |
-| **Tier 2 Equipment Booking** | Self-book *(with instrument cert)*; approve requests | Self-book *(with instrument cert)*; approve Undergrad requests | Request booking *(requires Senior Researcher or PI approval)*; blocked from **Restricted** tools |
-| **Booking Override / Maintenance** | Override/bump any booking; set Maintenance Lockout | Set Maintenance Lockout *(only if designated Lab Manager)* | None |
-| **Publication Pipeline** | View & edit all drafts/files; approve transition to `Published` | View lab metadata board; edit/view drafts where listed as author; submit for PI sign-off | View lab metadata board; edit/view drafts where listed as author |
-| **Grant & Financial Data** | Full visibility (awards, burn rates, line items, indirects, salaries/stipends) | Scoped to assigned grants: Name/ID, End Date, remaining consumables/travel allowance only | Zero financial visibility |
-| **Datasets** | Full management & public release governance | Manage assigned datasets (`Internal Only`, `Embargoed`, `Public Open` with license) | View/access authorized internal working datasets |
+---
 
-### 4.2 Member Onboarding & Offboarding Workflows
-- **Invite-Only Provisioning:** No public self-registration. Authentication in Phase 1 uses standard email/password plus magic links and/or 2FA.
-- **Two-Tier Onboarding:**
-  1. **Direct Provisioning:** PIs invite and activate any role immediately.
-  2. **Sponsored Nomination:** Senior Researchers nominate Undergraduate Assistants or Visiting Scholars, creating a record in a **Pending PI Sign-Off** queue until approved by a PI.
-- **Offboarding:** Marking a member as departed/graduated immediately revokes portal login and active equipment booking privileges, changes account status to **Alumni**, and moves their public directory profile to the Alumni section without breaking historical project, dataset, or publication links.
+## 4. MVP In-Scope Capabilities
 
-### 4.3 Equipment Booking & Safety Governance
-- **Equipment Tiers & Certification Gating:**
-  - **Tier 1 (Standard / Low-Risk)** *(e.g., workstations, general benches, basic microscopes)*: Immediate self-booking for all active roles, gated on an active **general lab safety certification**.
-  - **Tier 2 (Specialized / High-Value)** *(e.g., sequencers, cleanroom tools, high-power lasers)*: Immediate self-booking for PIs and Senior Researchers/PhD Fellows holding **instrument-specific certification**. Undergraduate Assistants require per-booking approval from a Senior Researcher or PI. Instruments flagged as **Restricted (No Undergrad Access)** block Undergraduate booking requests entirely.
-- **Booking Lifecycle & Accountability Rules:**
-  - **Cancellations:** Free cancellation up to **2 hours** before the scheduled start time.
-  - **Check-In & No-Show Enforcement:** Failure to check in within **30 minutes** of slot start automatically releases the booking and logs a **No-Show** flag. Accumulating **3 No-Shows within 30 days** temporarily downgrades the user to **approval-required status** across bookings.
+### 4.1 Role Boundaries & Permission Tiers
+- **Three Primary Roles + Operational Modifiers:**
+  - Primary roles: **Principal Investigator (PI)**, **Research Fellow / Senior Researcher**, **Undergraduate Assistant**.
+  - Capability flag: **Lab Manager** (assignable to a senior Fellow or coordinator).
+  - Lifecycle/temporal states: **Alumni (Read-Only / Archived)** and time-bounded **Visiting Scholar** accounts (Fellow or Undergrad role with explicit expiration date).
+- **Strict PI-Only Actions:**
+  - Member onboarding approval, role changes, and offboarding/deactivation.
+  - Public release approval for publications and open/controlled datasets.
+  - Grant budget allocation, financial record edits, and policy/role configuration.
+  - Override of locked/restricted equipment bookings and incident/safety sign-offs.
+- **Lab Manager Flag Scope:**
+  - Place/clear equipment maintenance locks, manage safety/training certification records, and view/resolve routine booking conflicts.
+  - Cannot override PI-only approvals or access/edit PI-only financials.
+
+### 4.2 Public vs. Private Data Visibility
+- **Grant Financials:**
+  - **PI:** Full visibility across grants, budgets, burn rates, and expense lines.
+  - **Research Fellow:** Scoped view of project-linked budgets or consumables allowances assigned to their workstreams.
+  - **Undergraduate Assistant, Alumni, & Public Site:** Zero financial data access.
+- **Personal / Student PII & Safety Certifications:**
+  - **PII (personal contact details, student/staff IDs, emergency contacts):** Visible only to the **PI**, **Lab Manager** *(operational contact/safety info as needed)*, and the individual owner; hidden from general lab peers and public visitors.
+  - **Safety & Training Certifications:** Visible to **PI**, **Lab Manager**, and the member *(plus automated booking gate checks)*; hidden from peers and public visitors.
+- **Member Profiles:**
+  - **Public Directory:** Name, role/title, bio/research focus, and links to approved public outputs/ORCID *(opt-in for students/alumni)*.
+  - **Internal Profile:** Lab contact details, active project assignments, certification status, and availability/booking history.
+
+### 4.3 Public Website Showcase & Release Governance
+- **Research Thrusts & Projects:** Public showcase linking lab research areas to active/alumni members, publications, and datasets.
+- **Publication Workflow & Embargo Rules:**
+  - States: `Draft` → `Internal Review` → `Accepted / Embargoed` → `Published (Public)`.
+  - **Drafts & Pre-Prints:** Restricted to co-authors, the **PI**, and explicitly assigned reviewers. Metadata may be visible lab-wide once in `Internal Review` to prevent duplicate work; raw manuscript files stay gated until approval.
+  - **Publisher Embargo:** Explicit `embargo_until` date blocks public PDF download until that date passes, while allowing public bibliographic metadata, abstract, BibTeX export, and external DOI links if approved.
+- **Dataset Workflow & Access Control:**
+  - States: `Private / Raw` → `Internal / Controlled` → `Embargoed` → `Public Open`.
+  - **Controlled Datasets:** Require a documented access request/reason and **PI** approval before granting access.
+  - **Public Open Datasets:** Require explicit **license selection** (e.g., `CC BY 4.0`, `MIT`, `ODbL`), **PI sign-off**, and **download/access logging** (timestamp, user/requester identity or anonymous session metadata, dataset version).
+
+### 4.4 Equipment Booking & Accountability
+- **Three-Tier Equipment Classification & Certification Gates:**
+  - **Tier 1 (Low-risk / Routine):** Standard booking for active lab members.
+  - **Tier 2 (Moderate / Trained):** Requires an active, non-expired safety/instrument certification.
+  - **Tier 3 (High-risk / Hazardous or High-value):** Requires active certification and can require **PI** or **Lab Manager** sign-off.
+- **Cancellation, Check-In & No-Show Accountability:**
+  - Minimum advance cancellation window (e.g., 12–24 hours prior to start for high-demand / Tier 2–3 instruments) to ensure fair slot release.
+  - **No-Scanner MVP Check-In:** Web/mobile **"Check In"** button available within a short window around slot start (e.g., -15 to +15 minutes), paired with a no-show grace period (e.g., 15–30 minutes) after which the system logs a no-show and optionally releases the remaining slot.
 - **Overrides & Maintenance Lockouts:**
-  - **PI Override:** PIs may bump or override any booking; displaced users receive automatic email and in-app notifications.
-  - **Maintenance Lockouts:** PIs and designated Lab Managers can mark an instrument as **Maintenance / Out of Service**, automatically cancelling overlapping bookings and notifying all affected users.
-- **Calendar Consumption:** Read-only `.ics` calendar feeds/downloads are provided for personal calendar import.
-
-### 4.4 Publication Pipeline & Visibility Rules
-- **Lifecycle States:**  
-  `Draft` $\rightarrow$ `Internal Review` $\rightarrow$ `Submitted` $\rightarrow$ `Accepted / Embargoed` $\rightarrow$ `Published` *(plus `Archived / Rejected`)*.
-- **Internal Access Boundaries:**
-  - **Full Drafts & Attachments:** Accessible and editable only by listed internal authors and PIs.
-  - **Lab-Wide Pipeline Board:** Visible to all authenticated lab members at the **metadata-only level** (title, target venue, workflow status, authors) to reduce duplication and foster collaboration.
-- **Publication Authority:** Senior Researchers may prepare and submit final metadata and PDFs, but **PI sign-off** (one-click approval) is mandatory to transition any record to **Published** on the public site.
-
-### 4.5 Dataset Access & Governance
-- **Visibility States:**
-  1. `Internal Only`: Working data restricted to authorized internal portal members.
-  2. `Embargoed / Controlled`: Metadata exposed publicly with a "Request Access" form; files remain restricted pending IP, publication, or IRB/ethics clearance.
-  3. `Public Open`: Publicly downloadable with mandatory license selection (`CC-BY 4.0`, `MIT`, `CC0`, etc.).
-- **Grant Reporting Support:** Tracks anonymous download counts and optional, non-blocking user attribution/intent entries.
+  - **PI Override:** PIs may override bookings when needed, triggering automatic notifications to the displaced user and Lab Manager.
+  - **Maintenance Lockout:** Setting an instrument to `Maintenance` immediately blocks new bookings and alerts holders of overlapping upcoming reservations so they can reschedule.
+- **Calendar Consumption:** Read-only `.ics` calendar feeds/downloads for personal calendars.
 
 ---
 
-## 5. Data Privacy & Security Boundaries
+## 5. Explicit Out-of-Scope Boundaries
 
-### 5.1 Grant & Financial Data Tiering
-- **PIs:** Unrestricted access to all grant records—total award amounts, indirect/overhead costs, burn rates, line-item expenses, and personnel salaries/stipends.
-- **Senior Researchers / PhD Fellows:** Strictly scoped to **assigned grants only**, exposing exclusively:
-  - Grant Name / ID
-  - Grant End Date
-  - Remaining project consumables / travel allowance
-  - *(All salaries, stipends, total award amounts, burn rates, and overhead figures are completely hidden.)*
-- **Undergraduate Assistants:** Zero financial or grant-budget visibility.
+### 5.1 Excluded External Integrations (MVP)
+- University SSO / SAML authentication.
+- Two-way external calendar sync (Google Calendar / Outlook).
+- Automated ingestion/syncing with ORCID, Crossref, PubMed, or Google Scholar.
+- Automated DOI minting (e.g., DataCite / Zenodo APIs).
+- Institutional finance, grant accounting, or procurement ERP connectors.
 
-### 5.2 Personal & Operational Data Boundaries
-- **Strictly Internal (Never Exposed Publicly):**
-  - Personal email addresses, phone numbers, emergency contacts
-  - Student/staff ID numbers
-  - Safety and ethics training certifications/records
-  - Granular equipment booking history and no-show logs
-- **Publicly Permissible (Member Directory):**
-  - Name, photo, lab role/title, institutional email *(opt-in toggle)*, research bio, ORCID/GitHub/personal website links, and linked projects/publications/datasets.
+### 5.2 Excluded Functional Modules (MVP)
+- Electronic Lab Notebooks (ELNs) or experimental protocol version control.
+- Chemical/reagent stock inventory and hazard tracking.
+- Internal equipment chargeback, billing ledgers, or payment processing.
+- Multi-lab or multi-department tenancy *(MVP is scoped to a single lab instance)*.
+- Real-time collaborative manuscript or document editing inside the portal.
 
 ---
 
-## 6. Explicit Phase 1 Non-Goals
+## 6. Technical & Operational Constraints
 
-To keep Phase 1 focused and deliverable, the following capabilities are **explicitly out of scope**:
+### 6.1 Regulatory, Privacy & Auditability
+- **Least-Privilege Enforcement:** All role, flag, and visibility boundaries must be enforced server-side across every data view and API operation.
+- **Immutable Audit Logs:** Record sensitive operations including role changes, permission updates, PII and controlled-dataset access, publication/dataset approvals, and booking overrides.
+- **Compliance Attestation:** Flag datasets requiring **IRB/ethics** or **export-control** review via a mandatory metadata attestation prior to release rather than building complex multi-stage institutional compliance workflows in v1.
 
-### 6.1 Deferred External Integrations
-- University SSO / SAML authentication (Phase 1 uses standard email/password, magic links, and/or 2FA).
-- Automated syncing with ORCID, Crossref, PubMed, or Google Scholar (Phase 1 relies on manual entry and BibTeX import).
-- Institutional finance, grant accounting, or procurement ERP integrations.
-- Two-way Google Calendar / Outlook synchronization (read-only `.ics` feeds/downloads only).
-- Automated DOI minting via DataCite or Zenodo APIs.
+### 6.2 Security & Authentication
+- **Authentication & MFA:** Support local email/password (enforcing a strong password policy) and/or **magic links**, paired with **2FA/MFA** (specifically required/enforced for **PI** and **Lab Manager** accounts).
+- **Transport, Storage & Upload Controls:** Enforce HTTPS/TLS everywhere, encryption at rest, rate limiting, malware scanning on uploaded manuscript PDFs and dataset files, and explicit per-file and per-dataset upload size limits.
 
-### 6.2 Deferred Functional Scope
-- Full Electronic Lab Notebooks (ELNs) or experimental protocol version control.
-- Chemical/reagent inventory tracking, barcode scanning, and automated purchase order (PO) workflows.
-- Equipment usage billing, internal chargebacks, or payment processing.
-- Multi-lab or multi-department tenancy (Phase 1 serves a single lab instance).
-- Real-time collaborative manuscript or rich-text editing inside the portal.
-
----
-
-## 7. Open Questions for Next Discovery / Design Phase
-
-Before moving into domain modeling and UX specification, the following operational edge cases should be confirmed:
-1. **Visiting Scholar Permissions & Lab Manager Flag:** Confirm whether *Lab Manager* is modeled as an add-on permission flag on a PI/Senior Researcher account, and whether *Visiting Scholars* map to *Senior Researcher* or *Undergraduate Assistant* defaults upon PI approval.
-2. **No-Show Downgrade Recovery:** Define how a temporary "approval-required" status (triggered by 3 no-shows in 30 days) is lifted—automatically after a cooling-off period (e.g., 30 days) or exclusively via manual PI/Lab Manager reset.
-3. **Equipment Check-In Mechanism:** Since hardware/barcode scanning is deferred in Phase 1, confirm that the 30-minute check-in window relies on an in-portal self-check-in action (e.g., clicking "Check In" on the active booking).
+### 6.3 Hosting & Storage Architecture
+- **Deployment Flexibility:** Support either **managed cloud hosting** (with explicit region/data-residency selection and automated backups for rapid iteration and low ops overhead) or **university on-premise / institutional infrastructure** where local policy mandates it.
+- **Blob / Dataset Separation:** Store raw large datasets in dedicated **object storage** referenced by database metadata and integrity checksums rather than storing large binary payloads in the primary relational database.
