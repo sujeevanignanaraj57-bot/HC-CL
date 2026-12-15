@@ -62,5 +62,7 @@ Feature: Equipment Booking & GiST Concurrency (FEAT-004 / FR-006, NFR-003)
   Scenario: AC-008-04 — PI approves or rejects pending queue items
     Given an Undergraduate booking sits in status = 'pending'
     When "pi@nexuslab.edu" clicks Approve or Reject
-    Then status updates atomically and updateTag('equipment-bookings') refreshes the workspace.
+    Then status updates atomically and updateTag('equipment-bookings') refreshes the workspace. 
+
+    
 ```
